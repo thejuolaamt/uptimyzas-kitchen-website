@@ -11,9 +11,9 @@ export default function Footer() {
             <Image
               src="/logo.png"
               alt="Uptimyzas Kitchen"
-              width={48}
-              height={48}
-              className="rounded-lg"
+              width={56}
+              height={56}
+              className="h-14 w-14"
             />
             <span className="text-2xl font-bold text-white">
               Uptimyzas<span className="text-[#8B1E1E]"> Kitchen</span>

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   ],
 
   icons: {
-    icon: "/logo.png",
+    icon: "/favicon.png",
   },
 
   alternates: {
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
     url: SITE_URL,
     images: [
       {
-        url: `${SITE_URL}/logo.png`,
-        width: 512,
-        height: 512,
+        url: `${SITE_URL}/logo-square.png`,
+        width: 820,
+        height: 820,
         alt: "Uptimyzas Kitchen",
       },
     ],
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Uptimyzas Kitchen — Ondo City",
     description: "Good food, served fast. Jollof rice, Ewa agoyin & more.",
-    images: [`${SITE_URL}/logo.png`],
+    images: [`${SITE_URL}/logo-square.png`],
   },
 
   verification: {
@@ -78,7 +78,7 @@ export default function RootLayout({
     "@type": "Restaurant",
     name: "Uptimyzas Kitchen",
     description: "Good food, served fast. Nigerian staples, fair prices, open every day.",
-    image: `${SITE_URL}/logo.png`,
+    image: `${SITE_URL}/logo-square.png`,
     url: SITE_URL,
     telephone: "+2348155423980",
     email: "info@uptimyzaskitchen.com",

@@ -39,9 +39,9 @@ export default function Header() {
           <Image
             src="/logo.png"
             alt="Uptimyzas Kitchen"
-            width={36}
-            height={36}
-            className="rounded-lg"
+            width={44}
+            height={44}
+            className="h-11 w-11"
           />
           <span className="text-lg font-bold text-[#2C2C2C]">
             Uptimyzas<span className="text-[#8B1E1E]"> Kitchen</span>
