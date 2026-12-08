@@ -1,3 +1,4 @@
+import { Rubik } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "./components/Header";
@@ -68,6 +69,8 @@ export const metadata: Metadata = {
   },
 };
 
+const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik", display: "swap" });
+
 export default function RootLayout({
   children,
 }: {
@@ -111,7 +114,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${rubik.variable}`}>
       <body>
         <script
           type="application/ld+json"
