@@ -93,7 +93,7 @@ export default function SignUpPage() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B1E1E] outline-none transition-colors"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B0000] outline-none transition-colors"
               placeholder="Your name"
             />
           </div>
@@ -106,7 +106,7 @@ export default function SignUpPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B1E1E] outline-none transition-colors"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B0000] outline-none transition-colors"
               placeholder="you@email.com"
             />
           </div>
@@ -120,14 +120,14 @@ export default function SignUpPage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               minLength={6}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B1E1E] outline-none transition-colors"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B0000] outline-none transition-colors"
               placeholder="At least 6 characters"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-[#8B1E1E] text-white font-medium px-6 py-3.5 rounded-full hover:bg-[#6d1717] transition-colors text-base"
+            className="w-full bg-[#8B0000] text-white font-medium px-6 py-3.5 rounded-full hover:bg-[#6B0000] transition-colors text-base"
           >
             Create account
           </button>
@@ -135,7 +135,7 @@ export default function SignUpPage() {
 
         <p className="text-[#666666] text-sm text-center mt-6">
           Already have an account?{" "}
-          <Link href="/auth/login" className="text-[#8B1E1E] font-semibold hover:underline">
+          <Link href="/auth/login" className="text-[#8B0000] font-semibold hover:underline">
             Sign in
           </Link>
         </p>

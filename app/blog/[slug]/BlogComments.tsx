@@ -83,12 +83,12 @@ export default function BlogComments({ postId }: { postId: string }) {
             placeholder="Share your thoughts..."
             rows={3}
             required
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B1E1E] outline-none transition-colors resize-none text-[#2C2C2C] mb-3"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B0000] outline-none transition-colors resize-none text-[#2C2C2C] mb-3"
           />
           <button
             type="submit"
             disabled={submitting || !content.trim()}
-            className="bg-[#8B1E1E] text-white font-medium px-6 py-2.5 rounded-full hover:bg-[#6d1717] transition-colors text-sm disabled:opacity-50"
+            className="bg-[#8B0000] text-white font-medium px-6 py-2.5 rounded-full hover:bg-[#6B0000] transition-colors text-sm disabled:opacity-50"
           >
             {submitting ? "Posting..." : "Post comment"}
           </button>
@@ -98,7 +98,7 @@ export default function BlogComments({ postId }: { postId: string }) {
           <p className="text-[#666666] mb-3">Sign in to leave a comment.</p>
           <Link
             href="/auth/login"
-            className="inline-block bg-[#8B1E1E] text-white font-medium px-5 py-2 rounded-full hover:bg-[#6d1717] transition-colors text-sm"
+            className="inline-block bg-[#8B0000] text-white font-medium px-5 py-2 rounded-full hover:bg-[#6B0000] transition-colors text-sm"
           >
             Sign in
           </Link>

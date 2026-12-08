@@ -123,7 +123,7 @@ export default function Popup() {
             <Link
               href={popup.button_link}
               onClick={dismiss}
-              className="block w-full bg-[#8B1E1E] text-white font-medium px-6 py-3 rounded-full hover:bg-[#6d1717] transition-colors text-center"
+              className="block w-full bg-[#8B0000] text-white font-medium px-6 py-3 rounded-full hover:bg-[#6B0000] transition-colors text-center"
             >
               {popup.button_text}
             </Link>

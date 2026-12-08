@@ -89,7 +89,7 @@ export default function FeaturedFood() {
                     <h3 className="text-lg font-bold text-[#2C2C2C]">
                       {item.name}
                     </h3>
-                    <span className="text-base font-bold text-[#8B1E1E]">
+                    <span className="text-base font-bold text-[#8B0000]">
                       ₦{item.price.toLocaleString()}
                     </span>
                   </div>
@@ -105,7 +105,7 @@ export default function FeaturedFood() {
         <div className="text-center mt-12 reveal-on-scroll">
           <Link
             href="/menu"
-            className="inline-flex items-center gap-2 text-[#8B1E1E] font-semibold hover:underline"
+            className="inline-flex items-center gap-2 text-[#8B0000] font-semibold hover:underline"
           >
             See full menu
             <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

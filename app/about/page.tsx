@@ -111,7 +111,7 @@ export default function AboutPage() {
           </p>
           <a
             href="/contact"
-            className="inline-block bg-[#8B1E1E] text-white font-medium px-6 py-3 rounded-full hover:bg-[#6d1717] transition-colors"
+            className="inline-block bg-[#8B0000] text-white font-medium px-6 py-3 rounded-full hover:bg-[#6B0000] transition-colors"
           >
             Contact us
           </a>

@@ -16,7 +16,7 @@ export default function Footer() {
               className="h-14 w-14"
             />
             <span className="text-2xl font-bold text-white">
-              Uptimyzas<span className="text-[#8B1E1E]"> Kitchen</span>
+              Uptimyzas<span className="text-[#8B0000]"> Kitchen</span>
             </span>
           </div>
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
@@ -87,7 +87,7 @@ export default function Footer() {
     href="https://instagram.com/uptimyzaskitchen"
     target="_blank"
     rel="noopener noreferrer"
-    className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#8B1E1E] flex items-center justify-center transition-colors"
+    className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#8B0000] flex items-center justify-center transition-colors"
     aria-label="Instagram"
   >
     <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="white">
@@ -98,7 +98,7 @@ export default function Footer() {
     href="https://facebook.com/uptimyzaskitcehn"
     target="_blank"
     rel="noopener noreferrer"
-    className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#8B1E1E] flex items-center justify-center transition-colors"
+    className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#8B0000] flex items-center justify-center transition-colors"
     aria-label="Facebook"
   >
     <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="white">

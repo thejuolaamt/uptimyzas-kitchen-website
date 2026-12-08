@@ -1,6 +1,6 @@
 export default function CTA() {
   return (
-    <section className="py-24 md:py-32 bg-[#8B1E1E] relative overflow-hidden">
+    <section className="py-24 md:py-32 bg-[#8B0000] relative overflow-hidden">
       <div className="absolute inset-0 z-0 opacity-5">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -41,7 +41,7 @@ export default function CTA() {
           </a>
           <a
             href="/menu"
-            className="w-full sm:w-auto bg-white text-[#8B1E1E] font-medium px-8 py-4 rounded-full text-base hover:bg-gray-100 transition-all duration-300 text-center"
+            className="w-full sm:w-auto bg-white text-[#8B0000] font-medium px-8 py-4 rounded-full text-base hover:bg-gray-100 transition-all duration-300 text-center"
           >
             See menu
           </a>

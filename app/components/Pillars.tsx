@@ -2,7 +2,7 @@ export default function Pillars() {
   const pillars = [
     {
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="#8B1E1E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="#8B0000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="10" />
           <polyline points="12 6 12 12 16 14" />
         </svg>
@@ -13,7 +13,7 @@ export default function Pillars() {
     },
     {
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="#8B1E1E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="#8B0000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 1v22" />
           <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
         </svg>
@@ -24,7 +24,7 @@ export default function Pillars() {
     },
     {
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="#8B1E1E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="#8B0000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="4" width="18" height="18" rx="2" />
           <path d="M16 2v4" />
           <path d="M8 2v4" />

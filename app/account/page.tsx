@@ -104,7 +104,7 @@ export default function AccountPage() {
     <section className="pt-24 pb-16 min-h-screen bg-[#F9F9F9]">
       <div className="max-w-2xl mx-auto px-4">
         <div className="text-center mb-10">
-          <div className="w-28 h-28 rounded-full bg-[#8B1E1E] flex items-center justify-center text-white text-4xl font-bold mx-auto mb-4 shadow-lg">
+          <div className="w-28 h-28 rounded-full bg-[#8B0000] flex items-center justify-center text-white text-4xl font-bold mx-auto mb-4 shadow-lg">
             {initial}
           </div>
           <h1 className="text-2xl font-bold text-[#2C2C2C]">{fullName || "Your name"}</h1>
@@ -116,7 +116,7 @@ export default function AccountPage() {
             onClick={() => setActiveTab("profile")}
             className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${
               activeTab === "profile"
-                ? "bg-[#8B1E1E] text-white"
+                ? "bg-[#8B0000] text-white"
                 : "bg-white text-[#666666] hover:bg-gray-100 border border-gray-200"
             }`}
           >
@@ -126,7 +126,7 @@ export default function AccountPage() {
             onClick={() => setActiveTab("orders")}
             className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${
               activeTab === "orders"
-                ? "bg-[#8B1E1E] text-white"
+                ? "bg-[#8B0000] text-white"
                 : "bg-white text-[#666666] hover:bg-gray-100 border border-gray-200"
             }`}
           >
@@ -143,7 +143,7 @@ export default function AccountPage() {
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B1E1E] outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B0000] outline-none transition-colors"
                   placeholder="Your full name"
                 />
               </div>
@@ -153,14 +153,14 @@ export default function AccountPage() {
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B1E1E] outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B0000] outline-none transition-colors"
                   placeholder="080..."
                 />
               </div>
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full bg-[#8B1E1E] text-white font-medium px-6 py-3 rounded-full hover:bg-[#6d1717] transition-colors disabled:opacity-50"
+                className="w-full bg-[#8B0000] text-white font-medium px-6 py-3 rounded-full hover:bg-[#6B0000] transition-colors disabled:opacity-50"
               >
                 {saving ? "Saving..." : saved ? "Saved ✓" : "Save changes"}
               </button>
@@ -184,7 +184,7 @@ export default function AccountPage() {
                 <p className="text-4xl mb-4">📋</p>
                 <p className="text-[#666666] text-lg mb-2">No orders yet</p>
                 <p className="text-[#999] text-sm mb-6">When you place an order, it will show up here.</p>
-                <Link href="/menu" className="inline-block bg-[#8B1E1E] text-white font-medium px-6 py-3 rounded-full hover:bg-[#6d1717] transition-colors">
+                <Link href="/menu" className="inline-block bg-[#8B0000] text-white font-medium px-6 py-3 rounded-full hover:bg-[#6B0000] transition-colors">
                   Browse menu
                 </Link>
               </div>
@@ -201,7 +201,7 @@ export default function AccountPage() {
                       <span className={`text-xs font-medium px-3 py-1 rounded-full ${
                         order.status === "delivered" ? "bg-green-100 text-green-600" :
                         order.status === "cancelled" ? "bg-red-100 text-red-600" :
-                        order.status === "ready" ? "bg-[#F4D03F]/20 text-[#8B1E1E]" :
+                        order.status === "ready" ? "bg-[#F4D03F]/20 text-[#8B0000]" :
                         "bg-blue-100 text-blue-600"
                       }`}>
                         {order.status}
@@ -217,7 +217,7 @@ export default function AccountPage() {
                     </div>
                     <div className="border-t border-gray-100 pt-3 flex justify-between font-bold">
                       <span className="text-[#2C2C2C]">Total</span>
-                      <span className="text-[#8B1E1E]">₦{order.total.toLocaleString()}</span>
+                      <span className="text-[#8B0000]">₦{order.total.toLocaleString()}</span>
                     </div>
                   </div>
                 ))}
@@ -227,11 +227,11 @@ export default function AccountPage() {
         )}
 
         <div className="mt-6 bg-white rounded-2xl p-6 shadow-sm space-y-3">
-          <Link href="/menu" className="block text-[#2C2C2C] hover:text-[#8B1E1E] transition-colors font-medium">See the menu →</Link>
-          <Link href="/blog" className="block text-[#2C2C2C] hover:text-[#8B1E1E] transition-colors font-medium">Read our blog →</Link>
+          <Link href="/menu" className="block text-[#2C2C2C] hover:text-[#8B0000] transition-colors font-medium">See the menu →</Link>
+          <Link href="/blog" className="block text-[#2C2C2C] hover:text-[#8B0000] transition-colors font-medium">Read our blog →</Link>
         </div>
 
-        <button onClick={handleSignOut} className="w-full mt-4 text-[#666666] text-sm py-3 hover:text-[#8B1E1E] transition-colors">
+        <button onClick={handleSignOut} className="w-full mt-4 text-[#666666] text-sm py-3 hover:text-[#8B0000] transition-colors">
           Sign out
         </button>
       </div>

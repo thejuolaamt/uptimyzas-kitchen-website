@@ -83,7 +83,7 @@ export default async function BlogPage() {
                   <p className="text-[#666666] text-xs mb-2">
                     {new Date(post.created_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
                   </p>
-                  <h2 className="text-xl font-bold text-[#2C2C2C] mb-2 group-hover:text-[#8B1E1E] transition-colors">
+                  <h2 className="text-xl font-bold text-[#2C2C2C] mb-2 group-hover:text-[#8B0000] transition-colors">
                     {post.title}
                   </h2>
                   {post.excerpt && (

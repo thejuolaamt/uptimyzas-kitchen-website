@@ -5,11 +5,11 @@ export default function LoadingScreen() {
     <div className="fixed inset-0 z-[200] bg-white flex items-center justify-center">
       <div className="relative w-24 h-24 md:w-28 md:h-28">
         {/* Outer square border */}
-        <div className="absolute inset-0 border-2 border-[#8B1E1E]/20 rounded-2xl" />
+        <div className="absolute inset-0 border-2 border-[#8B0000]/20 rounded-2xl" />
 
         {/* Fill animation — rises from bottom */}
         <div
-          className="absolute bottom-0 left-0 right-0 bg-[#8B1E1E] rounded-2xl"
+          className="absolute bottom-0 left-0 right-0 bg-[#8B0000] rounded-2xl"
           style={{
             animation: "fillUp 1.8s ease-in-out forwards",
           }}
@@ -38,7 +38,7 @@ export default function LoadingScreen() {
 
         {/* Brand text below */}
         <p
-          className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[#8B1E1E] text-xs font-bold tracking-widest uppercase whitespace-nowrap"
+          className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[#8B0000] text-xs font-bold tracking-widest uppercase whitespace-nowrap"
           style={{
             animation: "textPulse 2.2s ease-in-out forwards",
           }}

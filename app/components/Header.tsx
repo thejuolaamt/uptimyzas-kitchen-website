@@ -44,16 +44,16 @@ export default function Header() {
             className="h-11 w-11"
           />
           <span className="text-lg font-bold text-[#2C2C2C]">
-            Uptimyzas<span className="text-[#8B1E1E]"> Kitchen</span>
+            Uptimyzas<span className="text-[#8B0000]"> Kitchen</span>
           </span>
         </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1">
-          <Link href="/menu" className="px-3 py-2 text-[#2C2C2C] hover:text-[#8B1E1E] text-sm font-medium transition-colors rounded-lg hover:bg-[#8B1E1E]/5">Menu</Link>
-          <Link href="/blog" className="px-3 py-2 text-[#2C2C2C] hover:text-[#8B1E1E] text-sm font-medium transition-colors rounded-lg hover:bg-[#8B1E1E]/5">Blog</Link>
-          <Link href="/about" className="px-3 py-2 text-[#2C2C2C] hover:text-[#8B1E1E] text-sm font-medium transition-colors rounded-lg hover:bg-[#8B1E1E]/5">About</Link>
-          <Link href="/contact" className="px-3 py-2 text-[#2C2C2C] hover:text-[#8B1E1E] text-sm font-medium transition-colors rounded-lg hover:bg-[#8B1E1E]/5">Contact</Link>
+          <Link href="/menu" className="px-3 py-2 text-[#2C2C2C] hover:text-[#8B0000] text-sm font-medium transition-colors rounded-lg hover:bg-[#8B0000]/5">Menu</Link>
+          <Link href="/blog" className="px-3 py-2 text-[#2C2C2C] hover:text-[#8B0000] text-sm font-medium transition-colors rounded-lg hover:bg-[#8B0000]/5">Blog</Link>
+          <Link href="/about" className="px-3 py-2 text-[#2C2C2C] hover:text-[#8B0000] text-sm font-medium transition-colors rounded-lg hover:bg-[#8B0000]/5">About</Link>
+          <Link href="/contact" className="px-3 py-2 text-[#2C2C2C] hover:text-[#8B0000] text-sm font-medium transition-colors rounded-lg hover:bg-[#8B0000]/5">Contact</Link>
         </nav>
 
         {/* Desktop Right */}
@@ -63,19 +63,19 @@ export default function Header() {
    
     <Link
       href="/account"
-      className="px-3 py-2 text-[#666666] text-sm hover:text-[#8B1E1E] transition-colors"
+      className="px-3 py-2 text-[#666666] text-sm hover:text-[#8B0000] transition-colors"
     >
       Account
     </Link>
     <button
       onClick={handleSignOut}
-      className="px-3 py-2 text-[#666666] text-sm hover:text-[#8B1E1E] transition-colors"
+      className="px-3 py-2 text-[#666666] text-sm hover:text-[#8B0000] transition-colors"
     >
       Sign out
     </button>
   </div>
 ) : (
-            <Link href="/auth/login" className="px-3 py-2 text-[#666666] text-sm hover:text-[#8B1E1E] transition-colors">Sign in</Link>
+            <Link href="/auth/login" className="px-3 py-2 text-[#666666] text-sm hover:text-[#8B0000] transition-colors">Sign in</Link>
           )}
 
           <a
@@ -116,10 +116,10 @@ export default function Header() {
       {menuOpen && (
         <div className="md:hidden bg-white border-t border-gray-100">
           <div className="px-4 py-4 flex flex-col gap-1">
-            <Link href="/menu" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B1E1E]/5 transition-colors">Menu</Link>
-            <Link href="/blog" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B1E1E]/5 transition-colors">Blog</Link>
-            <Link href="/about" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B1E1E]/5 transition-colors">About</Link>
-            <Link href="/contact" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B1E1E]/5 transition-colors">Contact</Link>
+            <Link href="/menu" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B0000]/5 transition-colors">Menu</Link>
+            <Link href="/blog" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B0000]/5 transition-colors">Blog</Link>
+            <Link href="/about" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B0000]/5 transition-colors">About</Link>
+            <Link href="/contact" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B0000]/5 transition-colors">Contact</Link>
 
             <div className="border-t border-gray-100 mt-2 pt-2">
               {user ? (
@@ -128,7 +128,7 @@ export default function Header() {
       <Link
         href="/admin/menu"
         onClick={() => setMenuOpen(false)}
-        className="px-3 py-3 text-[#8B1E1E] font-medium rounded-lg hover:bg-[#8B1E1E]/5 transition-colors block"
+        className="px-3 py-3 text-[#8B0000] font-medium rounded-lg hover:bg-[#8B0000]/5 transition-colors block"
       >
         Admin
       </Link>
@@ -136,19 +136,19 @@ export default function Header() {
     <Link
       href="/account"
       onClick={() => setMenuOpen(false)}
-      className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B1E1E]/5 transition-colors block"
+      className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B0000]/5 transition-colors block"
     >
       Account
     </Link>
     <button
       onClick={() => { handleSignOut(); setMenuOpen(false); }}
-      className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B1E1E]/5 transition-colors block w-full text-left"
+      className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B0000]/5 transition-colors block w-full text-left"
     >
       Sign out
     </button>
   </>
 ) : (
-                <Link href="/auth/login" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B1E1E]/5 transition-colors block">Sign in</Link>
+                <Link href="/auth/login" onClick={() => setMenuOpen(false)} className="px-3 py-3 text-[#2C2C2C] font-medium rounded-lg hover:bg-[#8B0000]/5 transition-colors block">Sign in</Link>
               )}
             </div>
           </div>

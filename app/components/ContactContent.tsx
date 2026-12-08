@@ -48,10 +48,10 @@ export default function ContactContent() {
 
               {/* Call */}
               <div className="flex items-start gap-4 mb-6">
-                <div className="w-12 h-12 rounded-full bg-[#8B1E1E]/10 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[#8B0000]/10 flex items-center justify-center flex-shrink-0">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-5 h-5 text-[#8B1E1E]"
+                    className="w-5 h-5 text-[#8B0000]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -66,7 +66,7 @@ export default function ContactContent() {
                   <h3 className="font-bold text-[#2C2C2C] mb-1">Call Us</h3>
                   <a
                     href="tel:+2348155423980"
-                    className="text-[#666666] hover:text-[#8B1E1E] transition-colors"
+                    className="text-[#666666] hover:text-[#8B0000] transition-colors"
                   >
                     0815 542 3980
                   </a>
@@ -119,7 +119,7 @@ export default function ContactContent() {
                   <h3 className="font-bold text-[#2C2C2C] mb-1">Email</h3>
                   <a
                     href="mailto:uptimyzask@gmail.com"
-                    className="text-[#666666] hover:text-[#8B1E1E] transition-colors"
+                    className="text-[#666666] hover:text-[#8B0000] transition-colors"
                   >
                     uptimyzask@gmail.com
                   </a>
@@ -131,7 +131,7 @@ export default function ContactContent() {
                 <h3 className="font-bold text-[#2C2C2C] mb-4 flex items-center gap-2">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-5 h-5 text-[#8B1E1E]"
+                    className="w-5 h-5 text-[#8B0000]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -181,7 +181,7 @@ export default function ContactContent() {
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="mt-6 text-[#8B1E1E] font-semibold hover:underline"
+                    className="mt-6 text-[#8B0000] font-semibold hover:underline"
                   >
                     Send another message
                   </button>
@@ -202,7 +202,7 @@ export default function ContactContent() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B1E1E] focus:ring-2 focus:ring-[#8B1E1E]/10 outline-none transition-colors text-[#2C2C2C]"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B0000] focus:ring-2 focus:ring-[#8B0000]/10 outline-none transition-colors text-[#2C2C2C]"
                       placeholder="Your name"
                     />
                   </div>
@@ -221,7 +221,7 @@ export default function ContactContent() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B1E1E] focus:ring-2 focus:ring-[#8B1E1E]/10 outline-none transition-colors text-[#2C2C2C]"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B0000] focus:ring-2 focus:ring-[#8B0000]/10 outline-none transition-colors text-[#2C2C2C]"
                       placeholder="your@email.com"
                     />
                   </div>
@@ -240,14 +240,14 @@ export default function ContactContent() {
                       onChange={handleChange}
                       required
                       rows={5}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B1E1E] focus:ring-2 focus:ring-[#8B1E1E]/10 outline-none transition-colors text-[#2C2C2C] resize-none"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#8B0000] focus:ring-2 focus:ring-[#8B0000]/10 outline-none transition-colors text-[#2C2C2C] resize-none"
                       placeholder="Tell us what's on your mind..."
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-[#8B1E1E] text-white font-bold px-6 py-3.5 rounded-full hover:bg-[#6d1717] transition-colors text-lg"
+                    className="w-full bg-[#8B0000] text-white font-bold px-6 py-3.5 rounded-full hover:bg-[#6B0000] transition-colors text-lg"
                   >
                     Send Message
                   </button>

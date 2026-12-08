@@ -71,8 +71,8 @@ export default function HowItWorks() {
                   <span
                     className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold transition-all duration-500 ${
                       isActive
-                        ? "bg-[#8B1E1E] text-white scale-110"
-                        : "bg-[#8B1E1E]/10 text-[#8B1E1E]"
+                        ? "bg-[#8B0000] text-white scale-110"
+                        : "bg-[#8B0000]/10 text-[#8B0000]"
                     }`}
                   >
                     {step.number}
@@ -91,7 +91,7 @@ export default function HowItWorks() {
 
                   {/* Active indicator dot on right */}
                   {isActive && (
-                    <span className="ml-auto w-2 h-2 rounded-full bg-[#8B1E1E] animate-pulse flex-shrink-0" />
+                    <span className="ml-auto w-2 h-2 rounded-full bg-[#8B0000] animate-pulse flex-shrink-0" />
                   )}
                 </div>
 
@@ -99,7 +99,7 @@ export default function HowItWorks() {
                 {isActive && (
                   <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gray-100">
                     <div
-                      className="h-full bg-[#8B1E1E] transition-all duration-100 ease-linear"
+                      className="h-full bg-[#8B0000] transition-all duration-100 ease-linear"
                       style={{ width: `${progress}%` }}
                     />
                   </div>

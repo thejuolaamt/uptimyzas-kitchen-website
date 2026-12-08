@@ -98,7 +98,7 @@ export default async function BlogPostPage({
             className="prose prose-lg max-w-none text-[#2C2C2C] leading-relaxed
               prose-p:mb-6 prose-p:leading-relaxed
               prose-headings:text-[#2C2C2C] prose-headings:font-bold
-              prose-a:text-[#8B1E1E] prose-a:no-underline hover:prose-a:underline
+              prose-a:text-[#8B0000] prose-a:no-underline hover:prose-a:underline
               prose-img:rounded-2xl prose-img:my-8"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
