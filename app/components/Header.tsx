@@ -129,7 +129,7 @@ export default function Header() {
   <>
     {user.email === "uptimyzask@gmail.com" && (
       <Link
-        href="/admin/menu"
+        href="/admin/orders"
         onClick={() => setMenuOpen(false)}
         className="px-3 py-3 text-[#8B0000] font-medium rounded-lg hover:bg-[#8B0000]/5 transition-colors block"
       >
