@@ -110,13 +110,7 @@ export default function CartDrawer() {
               <span>Subtotal</span>
               <span>{formatNaira(subtotal)}</span>
             </div>
-            <button
-              type="button"
-              disabled
-              className="w-full bg-[#8B0000] text-white font-medium py-3.5 rounded-full opacity-50 cursor-not-allowed"
-            >
-              Pay online (coming soon)
-            </button>
+            <Link href="/checkout" onClick={() => setOpen(false)} className="block w-full text-center bg-[#8B0000] text-white font-medium py-3.5 rounded-full hover:bg-[#6B0000] transition-colors">Checkout</Link>
             <a
               href={waHref}
               target="_blank"
