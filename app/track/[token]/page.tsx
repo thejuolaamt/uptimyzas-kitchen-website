@@ -37,6 +37,7 @@ export default function TrackPage() {
   const { token } = useParams<{ token: string }>();
   const [order, setOrder] = useState<Order | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "missing">("loading");
+  const [paying, setPaying] = useState(false);
 
   useEffect(() => {
     let stop = false;
@@ -66,6 +67,42 @@ export default function TrackPage() {
       if (timer) clearTimeout(timer);
     };
   }, [token]);
+
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("reference");
+    if (!ref) return;
+    fetch("/api/pay/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token, reference: ref }),
+    })
+      .then(() => fetch(`/api/orders/${token}`, { cache: "no-store" }))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) {
+          setOrder(d);
+          setState("ok");
+        }
+      })
+      .catch(() => {});
+  }, [token]);
+
+  async function payNow() {
+    setPaying(true);
+    try {
+      const r = await fetch("/api/pay/initialize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.url) {
+        window.location.href = d.url;
+        return;
+      }
+    } catch {}
+    setPaying(false);
+  }
 
   if (state === "loading") {
     return <div className="max-w-xl mx-auto px-4 py-20 text-center text-[#666666]">Loading your order...</div>;
@@ -102,6 +139,16 @@ export default function TrackPage() {
           {cancelled ? "Cancelled" : waiting ? "Waiting for payment" : STEPS[Math.max(stepIndex, 0)].label}
         </p>
         <p className="mt-1 text-sm text-[#666666]">{MESSAGES[order.status] ?? ""}</p>
+        {waiting && (
+          <button
+            type="button"
+            onClick={payNow}
+            disabled={paying}
+            className="mt-4 w-full bg-[#8B0000] text-white font-medium py-3.5 rounded-full hover:bg-[#6B0000] transition-colors disabled:opacity-60"
+          >
+            {paying ? "Opening payment..." : `Pay ${formatNaira(Number(order.total))} now`}
+          </button>
+        )}
 
         {!cancelled && !waiting && (
           <ol className="mt-5 flex gap-1.5" aria-label="Order progress">

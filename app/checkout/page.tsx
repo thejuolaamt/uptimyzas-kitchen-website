@@ -13,6 +13,7 @@ export default function CheckoutPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -47,6 +48,16 @@ export default function CheckoutPage() {
         localStorage.setItem("uk-last-order", data.token);
       } catch {}
       clear();
+      const pay = await fetch("/api/pay/initialize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: data.token, email }),
+      });
+      const payData = await pay.json().catch(() => ({}));
+      if (pay.ok && payData.url) {
+        window.location.href = payData.url;
+        return;
+      }
       router.push(`/track/${data.token}`);
     } catch {
       setError("Network problem. Please check your connection and try again.");
@@ -116,6 +127,20 @@ export default function CheckoutPage() {
             <p className="mt-1.5 text-xs text-[#666666]">We only use this to reach you about your order.</p>
           </div>
 
+          <div>
+            <label htmlFor="email" className="block text-sm font-medium text-[#2C2C2C] mb-1.5">
+              Email for your receipt (optional)
+            </label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={input}
+            />
+          </div>
+
           <div className="rounded-xl bg-[#F9F9F9] border border-gray-200 p-4 text-sm text-[#2C2C2C]">
             <p className="font-medium">Pickup</p>
             <p className="mt-1 text-[#666666]">
@@ -148,9 +173,9 @@ export default function CheckoutPage() {
             disabled={busy}
             className="w-full bg-[#8B0000] text-white font-medium py-4 rounded-full text-base hover:bg-[#6B0000] transition-colors disabled:opacity-60"
           >
-            {busy ? "Placing your order..." : `Continue \u00B7 ${formatNaira(subtotal)}`}
+            {busy ? "Placing your order..." : `Pay ${formatNaira(subtotal)}`}
           </button>
-          <p className="text-xs text-center text-[#666666]">Online payment is being added to this step.</p>
+          <p className="text-xs text-center text-[#666666]">You will pay securely on Paystack.</p>
         </form>
 
         <aside className="rounded-2xl border border-gray-200 p-5 lg:sticky lg:top-24">
