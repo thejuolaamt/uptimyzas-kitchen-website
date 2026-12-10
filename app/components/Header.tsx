@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import CartButton from "./CartButton";
 import { supabase } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 
@@ -58,6 +59,7 @@ export default function Header() {
 
         {/* Desktop Right */}
         <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+          <CartButton />
           {user ? (
   <div className="flex items-center gap-2">
    
@@ -93,6 +95,7 @@ export default function Header() {
 
         {/* Mobile Right */}
         <div className="flex items-center gap-2 md:hidden">
+          <CartButton />
           <a
             href="https://wa.me/2348155423980"
             target="_blank"

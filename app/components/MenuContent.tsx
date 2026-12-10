@@ -4,6 +4,7 @@ import { MenuCardSkeleton } from "./Skeleton";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
+import AddToCartButton from "./AddToCartButton";
 
 interface MenuItem {
   id: string;
@@ -156,14 +157,7 @@ export default function MenuContent() {
                     <p className="text-[#666666] text-sm leading-relaxed mb-4">
                       {item.description}
                     </p>
-                    <a
-                      href={`https://wa.me/2348155423980?text=I'd%20like%20to%20order%20${encodeURIComponent(item.name)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block w-full text-center bg-[#27AE60] text-white font-medium text-sm px-4 py-2.5 rounded-full hover:bg-[#219a52] transition-colors"
-                    >
-                      Order via WhatsApp
-                    </a>
+                    <AddToCartButton item={{ id: item.id, name: item.name, price: item.price, image_url: item.image_url }} />
                   </div>
                 </div>
               ))}

@@ -4,6 +4,8 @@ import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Popup from "./components/Popup";
+import { CartProvider } from "@/lib/cart";
+import CartDrawer from "./components/CartDrawer";
 
 const SITE_URL = "https://www.uptimyzaskitchen.com";
 
@@ -120,11 +122,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <CartProvider>
         <Header />
+        <CartDrawer />
         <Popup />
       
         <main className="pt-16">{children}</main>
         <Footer />
+      </CartProvider>
       </body>
     </html>
   );
