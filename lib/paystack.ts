@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { getAdminClient } from "./supabase-admin";
+import { notifyPaid } from "./notify";
 
 const API = "https://api.paystack.co";
 
@@ -51,7 +52,7 @@ export async function settleByReference(
   if (paid.amount !== Math.round(Number(order.total) * 100)) return false;
   if (order.payment_status === "paid") return true;
 
-  const { error } = await db
+  const { data: changed, error } = await db
     .from("online_orders")
     .update({
       payment_status: "paid",
@@ -59,7 +60,9 @@ export async function settleByReference(
       updated_at: new Date().toISOString(),
     })
     .eq("id", order.id)
-    .neq("payment_status", "paid");
+    .neq("payment_status", "paid")
+    .select("id");
   if (error) throw error;
+  if (changed && changed.length > 0) await notifyPaid(order.id);
   return true;
 }

@@ -37,6 +37,11 @@ export async function POST(req: Request) {
   const notes =
     typeof body.notes === "string" ? body.notes.trim().slice(0, 300) : "";
 
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return bad("Please enter a valid email address.");
+  }
+
   if (!Array.isArray(body.items) || body.items.length === 0 || body.items.length > 30) {
     return bad("Your cart is empty.");
   }
@@ -86,6 +91,7 @@ export async function POST(req: Request) {
       fulfilment,
       delivery_address: fulfilment === "delivery" ? address : null,
       notes: notes || null,
+      customer_email: email,
       items: lines,
       subtotal,
       delivery_fee,

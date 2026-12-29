@@ -41,6 +41,7 @@ export default function CheckoutPage() {
           name,
           phone,
           notes,
+          email,
           fulfilment: "pickup",
           items: items.map((i) => ({ id: i.id, qty: i.qty })),
         }),
@@ -146,11 +147,11 @@ export default function CheckoutPage() {
 
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-[#2C2C2C] mb-1.5">
-              Email for your receipt (optional)
+              Email (we send your order updates here)
             </label>
             <input
               id="email"
-              type="email"
+              type="email" required
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
