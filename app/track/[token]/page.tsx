@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { formatNaira } from "@/lib/cart";
+import { formatNaira, useCart } from "@/lib/cart";
 
 type Line = { id: string; name: string; unit_price: number; qty: number };
 type Order = {
@@ -38,6 +38,17 @@ export default function TrackPage() {
   const [order, setOrder] = useState<Order | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "missing">("loading");
   const [paying, setPaying] = useState(false);
+  const { clear } = useCart();
+
+  // Empty the cart only after this order is confirmed as paid
+  useEffect(() => {
+    if (order?.payment_status !== "paid") return;
+    try {
+      if (localStorage.getItem("uk-last-order") !== token) return;
+      localStorage.removeItem("uk-last-order");
+    } catch {}
+    clear();
+  }, [order?.payment_status, token, clear]);
 
   useEffect(() => {
     let stop = false;

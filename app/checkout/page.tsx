@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useCart, formatNaira } from "@/lib/cart";
 
 export default function CheckoutPage() {
-  const { items, subtotal, clear } = useCart();
+  const { items, subtotal } = useCart();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [name, setName] = useState("");
@@ -19,6 +19,13 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     setMounted(true);
+
+    // If the customer presses Back from Paystack, unlock the page again
+    function onShow(e: PageTransitionEvent) {
+      if (e.persisted) setBusy(false);
+    }
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
   }, []);
 
   async function submit(e: FormEvent) {
@@ -47,7 +54,6 @@ export default function CheckoutPage() {
       try {
         localStorage.setItem("uk-last-order", data.token);
       } catch {}
-      clear();
       const pay = await fetch("/api/pay/initialize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -89,6 +95,17 @@ export default function CheckoutPage() {
 
   return (
     <section className="max-w-5xl mx-auto px-4 py-10 lg:py-14">
+      {busy && (
+        <div
+          role="status"
+          className="fixed inset-0 z-[150] bg-white flex flex-col items-center justify-center px-6 text-center"
+        >
+          <span className="h-10 w-10 rounded-full border-4 border-gray-200 border-t-[#8B0000] animate-spin" />
+          <p className="mt-5 text-lg font-bold text-[#2C2C2C]">Taking you to secure payment...</p>
+          <p className="mt-1 text-sm text-[#666666]">Please keep this page open.</p>
+        </div>
+      )}
+
       <h1 className="text-3xl md:text-4xl font-bold text-[#2C2C2C]">Checkout</h1>
 
       <div className="mt-8 grid lg:grid-cols-[1fr_380px] gap-8 items-start">
