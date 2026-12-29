@@ -27,55 +27,48 @@ export default function FeaturedFood() {
   if (foods?.length === 0) return null;
 
   return (
-    <section className="bg-white py-14 md:py-20">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="text-3xl font-bold tracking-tight text-[#2C2C2C] md:text-4xl">Popular food</h2>
-          <Link href="/menu" className="py-2 font-medium text-[#8B0000] hover:underline">
-            See full menu
-          </Link>
-        </div>
-
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {foods === null &&
-            [1, 2, 3, 4].map((n) => (
-              <li key={n} className="h-32 animate-pulse rounded-md bg-gray-100 sm:h-80" />
-            ))}
-
-          {foods?.map((f) => {
-            const qty = items.find((i) => i.id === f.id)?.qty ?? 0;
-            return (
-              <li key={f.id} className="flex overflow-hidden rounded-md border border-gray-200 sm:flex-col">
-                <div className="relative w-32 flex-shrink-0 bg-gray-100 sm:aspect-square sm:w-full">
-                  {f.image_url && (
-                    <Image
-                      src={f.image_url}
-                      alt={f.name}
-                      fill
-                      sizes="(max-width: 640px) 128px, (max-width: 1024px) 50vw, 280px"
-                      className="object-cover"
-                    />
-                  )}
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col p-4">
-                  <h3 className="text-lg font-bold text-[#2C2C2C]">{f.name}</h3>
-                  {f.description && <p className="mt-1 line-clamp-2 text-sm text-[#666666]">{f.description}</p>}
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
-                    <span className="text-lg font-bold text-[#2C2C2C]">{formatNaira(Number(f.price))}</span>
-                    <button
-                      type="button"
-                      onClick={() => add({ id: f.id, name: f.name, price: Number(f.price), image_url: f.image_url ?? undefined })}
-                      className="min-h-11 rounded-md border border-[#8B0000] px-4 text-sm font-medium text-[#8B0000] hover:bg-[#8B0000] hover:text-white"
-                    >
-                      {qty > 0 ? `Add more (${qty})` : "Add to cart"}
-                    </button>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+    <section className="bg-white pt-12 md:pt-16">
+      <div className="mx-auto flex max-w-6xl items-end justify-between gap-4 px-5 sm:px-6">
+        <h2 className="text-3xl font-bold tracking-tight text-[#2C2C2C] md:text-5xl">Popular food</h2>
+        <Link href="/menu" className="py-2 font-medium text-[#8B0000] hover:underline">
+          See full menu
+        </Link>
       </div>
+
+      <ul className="mt-6 grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
+        {foods === null &&
+          [1, 2, 3, 4].map((n) => <li key={n} className="aspect-[4/5] animate-pulse bg-gray-200" />)}
+
+        {foods?.map((f) => {
+          const qty = items.find((i) => i.id === f.id)?.qty ?? 0;
+          return (
+            <li key={f.id} className="relative aspect-[4/5] overflow-hidden bg-[#2C2C2C]">
+              {f.image_url && (
+                <Image
+                  src={f.image_url}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <h3 className="text-3xl font-bold leading-tight tracking-tight">{f.name}</h3>
+                <p className="mt-1 text-xl font-bold">{formatNaira(Number(f.price))}</p>
+                <button
+                  type="button"
+                  aria-label={`Add ${f.name} to cart`}
+                  onClick={() => add({ id: f.id, name: f.name, price: Number(f.price), image_url: f.image_url ?? undefined })}
+                  className="mt-4 w-full rounded-md bg-[#8B0000] py-3.5 font-medium text-white hover:bg-[#6B0000]"
+                >
+                  {qty > 0 ? `Add one more (${qty} in cart)` : "Add to cart"}
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
