@@ -1,118 +1,37 @@
-"use client";
-
-import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 
 export default function HowItWorks() {
   const steps = [
-    { number: "1", title: "Message us or walk in" },
-    { number: "2", title: "Your food is dished" },
-    { number: "3", title: "You eat" },
+    { title: "Pick your food", text: "Choose from the menu and add it to your cart." },
+    { title: "Pay online", text: "Pay safely with Paystack, then track your order." },
+    { title: "Collect and eat", text: "Pick up your food at the kitchen." },
   ];
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const duration = 3000; // 3 seconds per step
-
-  const goToStep = useCallback((index: number) => {
-    setActiveIndex(index);
-    setProgress(0);
-  }, []);
-
-  // Auto-rotate
-  useEffect(() => {
-    if (isPaused) return;
-
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          setActiveIndex((prevIndex) => (prevIndex + 1) % steps.length);
-          return 0;
-        }
-        return prev + 2; // Increment by 2 for smooth 3-second fill
-      });
-    }, 60);
-
-    return () => clearInterval(interval);
-  }, [isPaused, steps.length]);
-
-  function handleTap(index: number) {
-    setIsPaused(true);
-    goToStep(index);
-
-    // Resume auto-rotation after 5 seconds of inactivity
-    setTimeout(() => setIsPaused(false), 5000);
-  }
-
   return (
-    <section className="py-20 md:py-28 bg-[#F0F4F8]">
-      <div className="max-w-2xl mx-auto px-4">
-        <div className="text-center mb-10 reveal-on-scroll">
-          <p className="text-[#666666] text-sm uppercase tracking-widest mb-3">How it works</p>
+    <section className="bg-[#F9F9F9] py-14 md:py-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <h2 className="text-3xl font-bold tracking-tight text-[#2C2C2C] md:text-4xl">How to order</h2>
+
+        <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
+          {steps.map((step, i) => (
+            <li key={step.title} className="flex gap-4">
+              <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-[#8B0000] font-bold text-white">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-lg font-bold text-[#2C2C2C]">{step.title}</h3>
+                <p className="mt-1 text-[#666666]">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <Link href="/menu" className="rounded-md bg-[#8B0000] px-8 py-4 text-center font-medium text-white hover:bg-[#6B0000]">
+            Start your order
+          </Link>
+          <p className="text-[#666666]">Prefer to walk in? We are open every day, 6am to 10pm.</p>
         </div>
-
-        {/* Steps */}
-        <div className="space-y-3 mb-3">
-          {steps.map((step, index) => {
-            const isActive = activeIndex === index;
-
-            return (
-              <button
-                key={index}
-                onClick={() => handleTap(index)}
-                className={`w-full text-left rounded-2xl transition-all duration-500 ease-out overflow-hidden relative ${
-                  isActive
-                    ? "bg-white shadow-md"
-                    : "bg-white/40 hover:bg-white/70 shadow-sm"
-                }`}
-              >
-                <div className="p-4 md:p-5 flex items-center gap-4">
-                  {/* Number */}
-                  <span
-                    className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold transition-all duration-500 ${
-                      isActive
-                        ? "bg-[#8B0000] text-white scale-110"
-                        : "bg-[#8B0000]/10 text-[#8B0000]"
-                    }`}
-                  >
-                    {step.number}
-                  </span>
-
-                  {/* Text */}
-                  <span
-                    className={`text-[#2C2C2C] font-medium transition-all duration-500 text-base md:text-lg ${
-                      isActive
-                        ? "opacity-100 translate-x-0"
-                        : "opacity-50 translate-x-1"
-                    }`}
-                  >
-                    {step.title}
-                  </span>
-
-                  {/* Active indicator dot on right */}
-                  {isActive && (
-                    <span className="ml-auto w-2 h-2 rounded-full bg-[#8B0000] animate-pulse flex-shrink-0" />
-                  )}
-                </div>
-
-                {/* Progress bar — only on active step */}
-                {isActive && (
-                  <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gray-100">
-                    <div
-                      className="h-full bg-[#8B0000] transition-all duration-100 ease-linear"
-                      style={{ width: `${progress}%` }}
-                    />
-                  </div>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Hint */}
-        <p className="text-center text-[#999] text-xs mt-2">
-          {isPaused ? "Tap a step to resume" : "Auto-playing — tap any step to explore"}
-        </p>
       </div>
     </section>
   );
