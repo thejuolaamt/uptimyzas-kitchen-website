@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import CartButton from "./CartButton";
 import { supabase } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
@@ -17,9 +16,7 @@ const links = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const pathname = usePathname();
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
@@ -29,20 +26,10 @@ export default function Header() {
     return () => listener.subscription.unsubscribe();
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   async function handleSignOut() {
     await supabase.auth.signOut();
     window.location.href = "/";
   }
-
-  // See-through only on top of the home page picture
-  const clear = pathname === "/" && !scrolled && !menuOpen;
   const close = () => setMenuOpen(false);
 
   const account = [
@@ -52,9 +39,7 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors ${
-        clear ? "bg-gradient-to-b from-black/75 to-transparent text-white" : "border-b border-gray-200 bg-white text-[#2C2C2C]"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-white text-[#2C2C2C]"
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-6">
         <Link href="/" onClick={close} className="flex min-w-0 items-center gap-3">

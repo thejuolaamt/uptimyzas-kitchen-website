@@ -10,7 +10,7 @@ import { useCart, formatNaira } from "@/lib/cart";
 type Food = { id: string; name: string; description: string | null; price: number; image_url: string | null };
 
 // Full screen, minus the 4rem header
-const screen = "-mt-16 h-[100svh] min-h-[560px]";
+const screen = "h-[calc(100svh-4rem)] min-h-[480px]";
 
 export default function Hero() {
   const [foods, setFoods] = useState<Food[] | null>(null);
