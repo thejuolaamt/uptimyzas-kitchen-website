@@ -156,13 +156,6 @@ export default function Hero() {
           </>
         )}
       </section>
-
-      {/* Heading for the section below */}
-      <div className="bg-[#FDF6F0]">
-        <div className="max-w-5xl mx-auto px-4 pt-12 pb-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-[#2C2C2C]">Three things that matter</h2>
-        </div>
-      </div>
     </>
   );
 }

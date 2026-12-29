@@ -1,63 +1,20 @@
 export default function Pillars() {
-  const pillars = [
-    {
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="#8B0000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <polyline points="12 6 12 12 16 14" />
-        </svg>
-      ),
-      title: "Fast",
-      description:
-        "Your food is ready before you settle in. No waiting around.",
-    },
-    {
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="#8B0000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 1v22" />
-          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-        </svg>
-      ),
-      title: "Affordable",
-      description:
-        "Good food doesn't have to cost a lot. Fair prices, always.",
-    },
-    {
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="#8B0000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2" />
-          <path d="M16 2v4" />
-          <path d="M8 2v4" />
-          <path d="M3 10h18" />
-        </svg>
-      ),
-      title: "Every day",
-      description:
-        "Monday to Sunday, 6am to 10pm. Even on Sundays.",
-    },
+  const facts = [
+    { title: "Ready fast", text: "Your food is ready before you settle in." },
+    { title: "Fair prices", text: "Good food does not have to cost a lot." },
+    { title: "Open every day", text: "Monday to Sunday, 6am to 10pm." },
   ];
 
   return (
-    <section className="pt-6 pb-20 md:pt-8 md:pb-28 bg-[#FDF6F0]">
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {pillars.map((pillar, index) => (
-            <div
-              key={index}
-              className="text-center reveal-on-scroll"
-              style={{ animationDelay: `${index * 0.15}s` }}
-            >
-              <div className="mb-5 flex justify-center">{pillar.icon}</div>
-              <h3 className="text-xl font-bold text-[#2C2C2C] mb-3">
-                {pillar.title}
-              </h3>
-              <p className="text-[#666666] leading-relaxed max-w-xs mx-auto">
-                {pillar.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section aria-label="Why eat with us" className="border-b border-gray-200 bg-white">
+      <ul className="mx-auto grid max-w-6xl px-5 sm:px-6 md:grid-cols-3 md:gap-8">
+        {facts.map((f) => (
+          <li key={f.title} className="border-t border-gray-200 py-6 first:border-t-0 md:border-t-0 md:py-10">
+            <h2 className="border-l-4 border-[#8B0000] pl-3 text-xl font-bold text-[#2C2C2C]">{f.title}</h2>
+            <p className="mt-2 pl-4 text-[#666666]">{f.text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
